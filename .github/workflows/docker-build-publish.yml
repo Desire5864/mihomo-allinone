@@ -4,6 +4,9 @@ on:
   push:
     branches: [ "main" ]
     tags: [ "v*" ]
+  # 手动触发:上游(内核 latest / 面板 gh-pages / GeoIP latest)更新后,
+  # 不改代码也能重建一次镜像,把三样一起刷新
+  workflow_dispatch:
 
 env:
   GHCR_REGISTRY: ghcr.io
